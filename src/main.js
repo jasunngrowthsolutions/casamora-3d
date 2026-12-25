@@ -36,7 +36,8 @@ const form = $('#visit'); if (form) {
 }
 /* amenities list works as a plain accordion; the campus listens for the same event */
 const places = $$('[data-place]'); if (places.length) { root.classList.add('js'); const pick = (id, move) => { places.forEach((b) => { const on = b.dataset.place === id; b.setAttribute('aria-expanded', on); b.closest('li').classList.toggle('on', on); }); dispatchEvent(new CustomEvent('place', { detail: id })); if (move) $(`[data-place="${id}"]`).scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' }); };
-  places.forEach((b) => b.addEventListener('click', () => pick(b.dataset.place))); const first = location.hash.slice(1), has = places.some((b) => b.dataset.place === first); pick(has ? first : places[0].dataset.place, has); addEventListener('hashchange', () => pick(location.hash.slice(1), true)); }
+  places.forEach((b) => b.addEventListener('click', () => { const y = b.getBoundingClientRect().top; pick(b.dataset.place); scrollBy({ top: b.getBoundingClientRect().top - y, behavior: 'instant' }); })); // the row you tapped stays under your thumb
+  const first = location.hash.slice(1), has = places.some((b) => b.dataset.place === first); pick(has ? first : places[0].dataset.place, has); addEventListener('hashchange', () => pick(location.hash.slice(1), true)); }
 /* 3D, with the drawing as its loading screen */
 const loader = $('.loader'), slot = $('.slot'); let shown = 0, real = 0, done = false;
 const close = () => { if (done) return; done = true; root.classList.remove('boot'); store.set('seen', 1); if (loader) { loader.classList.add('gone'); setTimeout(() => loader.remove(), 700); } dispatchEvent(new Event('opened')); };
