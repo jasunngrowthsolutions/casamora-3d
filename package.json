@@ -1,0 +1,24 @@
+{
+  "name": "client-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "sample": "SAMPLE=1 vite build && node build/sample.mjs",
+    "test": "node tests/site.test.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/hanken-grotesk": "^6.0.0",
+    "@fontsource-variable/kalnia": "^6.0.0",
+    "gsap": "^3.15.1",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "axe-core": "^4.14.1",
+    "lighthouse": "^13.9.1",
+    "vite": "^8.4.6"
+  }
+}

@@ -1,0 +1,38 @@
+export const COMPANY = { name: 'Casa Mora', line: 'Private estates, held in nature.', phone: '+919772702200', phoneText: '+91 97727 02200', wa: '919772702200', email: 'info.casamora31@gmail.com', address: 'Tibbi Gurusar Road, Village Gurusar, Hanumangarh, Rajasthan' };
+export const HERO = { model: 'campus', field: '#DDD3EA' };
+export const PRODUCTS = [];
+export const BANNED = /lorem|DLF|rera (approved|registered)|pre-?booking|bookings? (now )?open|swimming|since \d{4}|iso 9001|₹/i;
+export const MAKER = { text: 'Made by JASUNN Growth Solutions', url: 'https://jasunngrowthsolutions.com/', want: 'Want a website like this?', wantUrl: 'https://jasunngrowthsolutions.com/contact' };
+// The walk. shot = camera on wide screens, phone = on upright ones. sun: 0 is 6 am, 1 is 10 pm.
+export const hour = (sun) => 6 + sun * 16;
+export const clockText = (sun) => { let t = Math.round(hour(sun) * 4) * 15; const h = Math.floor(t / 60), m = t % 60; return `${h % 12 || 12}:${String(m).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; };
+export const skyOf = (sun) => { const h = hour(sun); return h < 9 ? 'dawn' : h < 16.4 ? 'day' : h < 18.5 ? 'gold' : 'night'; };
+export const HOME = { sun: .1, shot: { cx: -.12, cy: -.05, cz: .1, r: 1.42, az: -.6, el: .5, sx: .1, sy: -.1 }, phone: { cx: -.35, cy: 0, cz: .1, r: 2.75, az: -.98, el: .56, sx: 0, sy: -.1 } };
+export const WALK = [
+  { id: 'gate', sun: .15, plan: '01 and 02', title: 'One gate, guarded day and night.', text: 'Casa Mora has a single gated entrance with dedicated security guards, 24 hours a day.', img: 'gatewide', alt: 'The entrance gates and signage walls', shot: { cx: -2.12, cy: .06, cz: -.31, r: .27, az: -1.42, el: .17, sx: .15 }, phone: { cx: -2.12, cy: .05, cz: -.31, r: .5, az: -1.45, el: .24, sy: .2 } },
+  { id: 'round', sun: .25, plan: '06', title: 'The avenue opens at the sculpture.', text: 'Past the fountain, the drive circles a planted roundabout before it reaches the homes.', img: 'roundabout', alt: 'The sculpture roundabout', shot: { cx: -1.6, cy: .06, cz: -.31, r: .2, az: -1.0, el: .3, sx: .15 }, phone: { cx: -1.6, cy: .05, cz: -.31, r: .36, az: -1.1, el: .36, sy: .2 } },
+  { id: 'lawn', sun: .36, plan: '08', title: 'Lawns with a jogging track around them.', text: 'A gazebo, a play area for children and an open-air gym sit beside the two front lawns.', img: 'jog', alt: 'The jogging track beside the lawn', shot: { cx: -1.92, cy: .02, cz: -.8, r: .34, az: .42, el: .5, sx: .15 }, phone: { cx: -1.92, cy: .02, cz: -.8, r: .66, az: .3, el: .6, sy: .2 } },
+  { id: 'avenue', sun: .56, plan: '16 and 21', title: 'Trees on both sides, and down the middle.', text: 'The central driveway has planted medians. Cross driveways are 34 feet wide, and each estate has its own gate.', img: 'plotgates', alt: 'An inner driveway between the estates', shot: { cx: -.55, cy: .05, cz: -.3, r: .36, az: -1.2, el: .24, sx: .13 }, phone: { cx: -.6, cy: .05, cz: -.31, r: .56, az: -1.35, el: .36, sy: .2 } },
+  { id: 'courts', sun: .665, plan: '17 to 20', title: 'Evenings belong to the courts.', text: 'Fenced sports courts beside the clubhouse, and a netted box cricket pitch for weekend matches.', img: 'cricket', alt: 'Box cricket at sunset', shot: { cx: 1.56, cy: .03, cz: .86, r: .24, az: .42, el: .44, sx: .15 }, phone: { cx: 1.56, cy: .03, cz: .86, r: .46, az: .35, el: .55, sy: .2 } },
+  { id: 'under', sun: .62, title: 'The wires are under your feet.', text: 'Electricity runs beneath the avenues, shown in gold. Soft water, shown in blue, is supplied 24 hours a day. There are no overhead cables.', shot: { cx: -.1, cy: .36, cz: 0, r: 1.35, az: -.45, el: .36, explode: 1, sx: .15 }, phone: { cx: -.3, cy: .4, cz: 0, r: 2.5, az: -.75, el: .42, explode: 1, sy: .16 } },
+  { id: 'night', sun: .94, title: 'Then the lamps come on.', text: 'You have seen a whole day on the plan. The next step is to stand on it.', cta: true, shot: { cx: -1.0, cy: 0, cz: -.1, r: .78, az: -1.0, el: .36, sx: .13 }, phone: { cx: -1.0, cy: 0, cz: -.2, r: 1.2, az: -1.15, el: .5, sy: .16 } },
+];
+const s = (shot, phone) => ({ shot, phone });
+export const PLACES = [
+  { id: 'track', group: 'Move', name: 'Jogging track', text: 'A loop that winds around the lawns.', img: 'jog', ...s({ cx: -1.92, cy: 0, cz: -.8, r: .4, az: .4, el: .6 }, { r: .62 }) },
+  { id: 'gym', group: 'Move', name: 'Open-air gym', text: 'Outdoor fitness equipment on a soft-surface pad.', img: 'gym', ...s({ cx: -1.745, cy: .02, cz: .4, r: .13, az: -2.7, el: .72 }, { r: .2 }) },
+  { id: 'courts', group: 'Move', name: 'Sports courts', text: 'Fenced courts with seating alongside.', img: 'courts', ...s({ cx: 1.56, cy: .01, cz: 1.0, r: .19, az: .25, el: .6 }, { r: .32 }) },
+  { id: 'cricket', group: 'Move', name: 'Box cricket', text: 'A netted turf pitch for weekend matches.', img: 'cricket', ...s({ cx: 1.69, cy: .03, cz: .76, r: .17, az: .35, el: .5 }, { r: .26 }) },
+  { id: 'kids', group: 'Play', name: 'Kids’ play area', text: 'A soft-surface space for children, beside the lawn.', img: 'kids', ...s({ cx: -1.98, cy: .02, cz: .4, r: .17, az: 2.75, el: .72 }, { r: .26 }) },
+  { id: 'gazebo', group: 'Rest', name: 'Gazebo lawn', text: 'Shaded seating on open grass.', img: 'gazebo', ...s({ cx: -2.08, cy: .03, cz: -.81, r: .15, az: 1.2, el: .4 }, { r: .22 }) },
+  { id: 'terrace', group: 'Rest', name: 'Clubhouse terrace', text: 'Lounge seating under the pergola, for the evening.', img: 'terrace', ...s({ cx: 1.42, cy: .05, cz: .75, r: .15, az: .15, el: .32 }, { r: .24 }) },
+];
+export const GALLERY = [
+  ['Arriving', [['gatewide', 'The entrance gates'], ['sign', 'The signage wall'], ['roundabout', 'The sculpture roundabout'], ['plotgates', 'An inner driveway'], ['aerial', 'The campus from above']]],
+  ['Staying', [['farm', 'An estate home'], ['greenwall', 'The vertical green wall'], ['terrace', 'The clubhouse terrace'], ['gazebo', 'The gazebo lawn']]],
+  ['Playing', [['jog', 'The jogging track'], ['kids', 'The play area'], ['gym', 'The open-air gym'], ['courts', 'The sports courts'], ['cricket', 'Box cricket']]],
+];
+export const HELP = ['Cook', 'Gardener', 'Laundry', 'Housekeeping'];
+export const PAPERS = [['RERA registration', 'Applied for', 'Registration with the Rajasthan Real Estate Regulatory Authority has been applied for. The number will be published here once it is issued.'], ['Nagar Parishad Patta', 'Issued', 'The Patta for the land has been issued by the Nagar Parishad.'], ['Bank loan facility', 'Available', 'Subject to the lending bank’s own assessment.'], ['Images, plan and 3D', 'Indicative', 'Pictures are artist’s impressions. The plan is subject to approvals and may change. Homes in the 3D campus only illustrate scale.']];
+export const ASKS = ['Arrange a private site visit', 'Request the brochure', 'Know plot sizes and availability', 'Know the price and payment plan', 'Get bank loan guidance'];
+export const FAQ = [['What is Casa Mora?', 'A gated, landscaped community of private estates on Tibbi Gurusar Road, Hanumangarh, with a clubhouse, open-air gym, lawns and on-call home services.'], ['Which home services are included?', 'An on-call cook, gardener, laundry and housekeeping, four times a month, at the company’s expense. The sales team will share the terms and duration.'], ['How do I find out plot sizes, prices and availability?', 'The sales team shares these directly, so what you receive is always current.'], ['Is a bank loan available?', 'Yes, subject to the lending bank’s assessment. The team can guide you through it.'], ['Are the images photographs?', 'No. They are artist’s impressions of the planned campus. The plan is indicative and subject to approvals.']];
