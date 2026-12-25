@@ -5,7 +5,8 @@ const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [..
 const lerp = (a, b, t) => a + (b - a) * t, soft = (t) => { t = Math.min(1, Math.max(0, t)); return t * t * (3 - 2 * t); }, BASE = { cx: 0, cy: 0, cz: 0, r: 1.4, az: -.6, el: .5, explode: 0, sx: 0, sy: 0 };
 export async function start(slot, { forced, calm, setSun, progress, wait }) {
   const stage = window.__stage = new Stage({ forced }), view = slot.dataset.view, story = $('.story'); progress(.6);
-  const tall = () => slot.clientWidth / slot.clientHeight < .85, shotOf = (o) => ({ ...BASE, ...o.shot, ...(tall() ? { sx: 0, ...o.phone } : {}) });
+  const tall = () => slot.clientWidth / slot.clientHeight < .85, shotOf = (o) => { const q = { ...BASE, ...o.shot, ...(tall() ? { sx: 0, ...o.phone } : {}) }, gap = Math.min(.5, Math.max(1.6 - slot.clientWidth / slot.clientHeight, (880 - slot.clientHeight) / 420));
+    if (o.open && !tall() && gap > 0) { q.r *= 1 + gap * .55; q.sy -= gap * .42; } return q; }; // squarer windows: smaller and lower, clear of the headline
   stage.onretire = () => { root.classList.remove('live', 'will3d'); };
   await stage.prepare(slot.dataset.model); progress(.95);
   const M = await stage.show(slot, slot.dataset.model, slot.dataset.field, null); if (!M) throw new Error('no model'); M.onready = () => stage.render();

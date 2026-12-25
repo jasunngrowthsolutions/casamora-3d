@@ -7,7 +7,7 @@ export const MAKER = { text: 'Made by JASUNN Growth Solutions', url: 'https://ja
 export const hour = (sun) => 6 + sun * 16;
 export const clockText = (sun) => { let t = Math.round(hour(sun) * 4) * 15; const h = Math.floor(t / 60), m = t % 60; return `${h % 12 || 12}:${String(m).padStart(2, '0')} ${h < 12 ? 'am' : 'pm'}`; };
 export const skyOf = (sun) => { const h = hour(sun); return h < 9 ? 'dawn' : h < 16.4 ? 'day' : h < 18.5 ? 'gold' : 'night'; };
-export const HOME = { sun: .1, shot: { cx: -.12, cy: -.05, cz: .1, r: 1.42, az: -.6, el: .5, sx: .1, sy: -.1 }, phone: { cx: -.35, cy: 0, cz: .1, r: 2.75, az: -.98, el: .56, sx: 0, sy: -.1 } };
+export const HOME = { open: true, sun: .1, shot: { cx: -.12, cy: -.05, cz: .1, r: 1.42, az: -.6, el: .5, sx: .1, sy: -.1 }, phone: { cx: -.35, cy: 0, cz: .1, r: 2.75, az: -.98, el: .56, sx: 0, sy: -.1 } };
 export const WALK = [
   { id: 'gate', sun: .15, plan: '01 and 02', title: 'One gate, guarded day and night.', text: 'Casa Mora has a single gated entrance with dedicated security guards, 24 hours a day.', img: 'gatewide', alt: 'The entrance gates and signage walls', shot: { cx: -2.12, cy: .06, cz: -.31, r: .27, az: -1.42, el: .17, sx: .15 }, phone: { cx: -2.12, cy: .05, cz: -.31, r: .5, az: -1.45, el: .24, sy: .2 } },
   { id: 'round', sun: .25, plan: '06', title: 'The avenue opens at the sculpture.', text: 'Past the fountain, the drive circles a planted roundabout before it reaches the homes.', img: 'roundabout', alt: 'The sculpture roundabout', shot: { cx: -1.6, cy: .06, cz: -.31, r: .2, az: -1.0, el: .3, sx: .15 }, phone: { cx: -1.6, cy: .05, cz: -.31, r: .36, az: -1.1, el: .36, sy: .2 } },
