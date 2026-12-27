@@ -19,7 +19,7 @@ npm run dev
 - `build`: page templates and the preview build
 - `tests`: automatic checks
 
-`npm run build` makes the full site in `dist`. `npm run sample` makes the preview copy in `sample`, which is what the `gh-pages` branch holds.
+`npm run build` makes the full site in `dist`. `npm run online` makes the preview copy in `online`, which is what the `gh-pages` branch holds.
 
 ## Rights
 

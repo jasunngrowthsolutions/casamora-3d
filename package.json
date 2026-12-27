@@ -8,6 +8,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "sample": "SAMPLE=1 vite build && node build/sample.mjs",
+    "online": "npm run sample && node build/online.mjs",
     "test": "node tests/site.test.mjs"
   },
   "dependencies": {
