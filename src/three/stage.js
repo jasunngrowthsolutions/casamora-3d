@@ -37,7 +37,7 @@ export class Stage {
     this.scene.environment = studio(this.r); this.scene.environmentIntensity = .92;
     // the section colour bounces up from the floor
     this.bounce = new THREE.HemisphereLight(0xffffff, 0xffffff, .16); this.scene.add(this.bounce);
-    const key = this.key = new THREE.DirectionalLight(0xfff4e2, 2.1); key.position.set(-2.6, 6, 4.2); key.castShadow = true; const size = coarse ? 768 : 1024; key.shadow.mapSize.set(size, size); key.shadow.radius = 5; key.shadow.bias = -.0004; key.shadow.normalBias = .02;
+    const key = this.key = new THREE.DirectionalLight(0xfff4e2, 2.1); key.position.set(-2.6, 6, 4.2); key.castShadow = true; const size = coarse ? 1024 : 2048; key.shadow.mapSize.set(size, size); key.shadow.radius = 5; key.shadow.bias = -.0004; key.shadow.normalBias = .02;
     Object.assign(key.shadow.camera, { left: -2.6, right: 2.6, top: 3.4, bottom: -2, near: 1, far: 14 }); this.scene.add(key, key.target);
     const floor = new THREE.Mesh(new THREE.CircleGeometry(4.2, 40).rotateX(-Math.PI / 2), new THREE.ShadowMaterial({ opacity: .3 })); floor.receiveShadow = true; this.scene.add(floor); this.floor = floor;
     const g = document.createElement('canvas'); g.width = g.height = 128; const x = g.getContext('2d'), gr = x.createRadialGradient(64, 64, 8, 64, 64, 62); gr.addColorStop(0, 'rgba(18,22,28,.5)'); gr.addColorStop(.55, 'rgba(18,22,28,.2)'); gr.addColorStop(1, 'rgba(18,22,28,0)'); x.fillStyle = gr; x.fillRect(0, 0, 128, 128);

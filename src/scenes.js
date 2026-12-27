@@ -7,7 +7,7 @@ const lerp = (a, b, t) => a + (b - a) * t, soft = (t) => { t = Math.min(1, Math.
 export async function start(slot, { forced, calm, setSun, progress, wait }) {
   const stage = window.__stage = new Stage({ forced }), view = slot.dataset.view, story = $('.story'); progress(.6);
   const tall = () => slot.clientWidth / slot.clientHeight < .85, shotOf = (o) => { const q = { ...BASE, ...o.shot, ...(tall() ? { sx: 0, ...o.phone } : {}) }, gap = Math.min(.5, Math.max(1.6 - slot.clientWidth / slot.clientHeight, (880 - slot.clientHeight) / 420));
-    if (o.open && !tall() && gap > 0) { q.r *= 1 + gap * .55; q.sy -= gap * .42; } return q; }; // squarer windows: smaller and lower, clear of the headline
+    if (o.open && slot.clientHeight < 520 && !tall()) { q.r = 1.5; q.sx = 0; q.sy = -.14; } else if (o.open && !tall() && gap > 0) { q.r *= 1 + gap * .55; q.sy -= gap * .42; } return q; }; // squarer windows: smaller and lower, clear of the headline
   let dock = null; stage.onretire = () => { dock?.remove(); dock = null; root.classList.remove('live', 'will3d'); };
   await stage.prepare(slot.dataset.model); progress(.95);
   const M = await stage.show(slot, slot.dataset.model, slot.dataset.field, null); if (!M) throw new Error('no model'); M.onready = () => stage.render();
@@ -26,7 +26,7 @@ export async function start(slot, { forced, calm, setSun, progress, wait }) {
   const update = () => { if (view === 'walk') walk(); else if (view === 'desk') deskAim(); else { const p = PLACES[place], s = shotOf({ shot: p.shot, phone: { ...p.shot, ...p.phone } }); aim(s); } go(); };
   addEventListener('sun', (e) => { own = e.detail; stage.t.sun = own; sky(); go(); });
   if (view === 'desk') { const a = $('[data-plan]'), b = $('[data-lift]'), paint = () => { a.setAttribute('aria-pressed', desk.drawn); a.textContent = desk.drawn ? 'Stand it up' : 'Show as drawn'; b.setAttribute('aria-pressed', desk.lift); b.textContent = desk.lift ? 'Lower the avenues' : 'Lift the avenues'; stage.t.yaw = 0; slot.closest('.desk').classList.toggle('busy', desk.drawn || desk.lift); deskAim(); go(); }; a.onclick = () => { desk.drawn = !desk.drawn; desk.lift = false; paint(); }; b.onclick = () => { desk.lift = !desk.lift; desk.drawn = false; paint(); }; $('[data-controls]').hidden = false; stage.t.sun = .2; }
-  if (view === 'places') { const set = (id) => { place = Math.max(0, PLACES.findIndex((p) => p.id === id)); stage.t.yaw = 0; stage.t.sun = PLACES[place].group === 'Rest' ? .7 : .34; root.dataset.sky = skyOf(stage.t.sun); update(); }; set($('[data-place][aria-expanded="true"]')?.dataset.place); addEventListener('place', (e) => set(e.detail)); }
+  if (view === 'places') { const set = (id) => { place = Math.max(0, PLACES.findIndex((p) => p.id === id)); stage.t.yaw = 0; stage.t.sun = PLACES[place].group === 'Rest' ? .66 : .34; root.dataset.sky = skyOf(stage.t.sun); update(); }; set($('[data-place][aria-expanded="true"]')?.dataset.place); addEventListener('place', (e) => set(e.detail)); }
   if (view === 'walk') dock = makeDock(story, { calm, spots: () => spots });
   measure(); update(); stage.jump();
   /* opening: the flat drawing stands up */
